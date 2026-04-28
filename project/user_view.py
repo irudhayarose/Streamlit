@@ -36,12 +36,41 @@ def add_user_view():
         else:
             st.warning("All fields required")
 
-def feature2_view():
-    st.title("🎨 Feature 2")
-    st.checkbox("Option")
-    st.slider("Value", 0, 100)
 
-def feature3_view():
-    st.title("🎨 Feature 3")
-    st.text_area("Enter text")
-    st.date_input("Select date")
+# PAYMENT FEATURE
+def payment_view():
+    st.title("💳 Payment")
+
+    st.text_input("Card Holder Name")
+    st.text_input("Card Number")
+    st.text_input("Expiry Date (MM/YY)")
+    st.text_input("CVV", type="password")
+
+    amount = st.number_input("Enter Amount", min_value=0.0, step=1.0)
+
+    payment_method = st.selectbox(
+        "Select Payment Method",
+        ["Credit Card", "Debit Card", "UPI", "Net Banking"]
+    )
+
+    if st.button("Pay Now"):
+        st.success(f"Payment of ₹{amount} successful using {payment_method}!")
+
+
+# SETTINGS FEATURE
+def settings_view():
+    st.title("⚙️ Settings")
+
+    st.subheader("Profile Settings")
+    username = st.text_input("Username")
+    email = st.text_input("Email")
+
+    st.subheader("Preferences")
+    theme = st.selectbox("Theme", ["Light", "Dark"])
+    notifications = st.checkbox("Enable Notifications")
+
+    st.subheader("Security")
+    password = st.text_input("Change Password", type="password")
+
+    if st.button("Save Settings"):
+        st.success("Settings saved successfully!")
